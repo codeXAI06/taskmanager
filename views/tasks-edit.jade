@@ -1,0 +1,18 @@
+extends layout
+
+block content
+  h1.text-center.text-primary= title
+  if message
+    p.lead.text-center= message
+  if task
+    form(method='POST', action='/tasks/' + task._id + '/edit')
+      .form-group
+        label(for='title') Title
+        input#title(type='text', name='title', value=task.title, required)
+      .form-group
+        label(for='description') Description
+        textarea#description(name='description')= task.description
+      button(type='submit') Update
+      a.btn.btn-secondary(href='/tasks') Cancel
+  else
+    p Task not found.

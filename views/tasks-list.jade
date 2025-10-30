@@ -1,0 +1,24 @@
+extends layout
+
+block content
+  h1.text-center.text-primary= title
+  if message
+    p.lead.text-center= message
+  .tasks-actions
+    a.btn.btn-default(href='/tasks/add') + Add Task
+    form(method='POST', action='/logout')
+      button.btn.btn-default(type='submit') Logout
+  if tasks && tasks.length
+    ul.task-list
+      each t in tasks
+        li.task-item
+          .task-content
+            strong= t.title
+            if t.description
+              p= t.description
+          .task-actions
+            a.btn.btn-info.btn-sm(href='/tasks/' + t._id + '/edit') Edit
+            form(method='POST', action='/tasks/' + t._id + '/delete')
+              button.btn.btn-danger.btn-sm(type='submit') Delete
+  else
+    p.text-center No tasks yet. Click "Add Task" to create one.
